@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eride: terminal, browser and tools in one keyboard-driven window</title>
+<meta name="description" content="eride puts real terminals, a full browser with DevTools and your stack's status in one tiling window that you drive from the keyboard, and lets your tools and agents talk to each other.">
+<meta property="og:title" content="eride">
+<meta property="og:description" content="Terminal, browser and tools in one keyboard-driven window.">
+<meta property="og:image" content="https://eride.egonr.dev/media/hero.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top">eride</a>
+  <nav>
+    <a href="#tour">Tour</a>
+    <a href="#features">Features</a>
+    <a href="#agents">Agents</a>
+    <a href="#stack">Stack</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <p class="eyebrow">terminal &middot; browser &middot; tools</p>
+  <h1>One window for everything<br>you build with.</h1>
+  <p class="lead">eride tiles real terminals and a full browser, DevTools included, in a single
+  window you drive from the keyboard. Your shell, your editor, your pages and your agents sit side by
+  side and talk to each other.</p>
+  <div class="cta">
+    <a class="btn primary" href="#demo" data-play>Watch the demo</a>
+    <a class="btn" href="#features">See what it does</a>
+  </div>
+
+  <figure class="stage" id="demo" data-video="media/demo.mp4" data-poster="media/hero.jpg">
+    <button class="play" type="button" aria-label="Play the demo video">
+      <img src="media/hero.jpg" width="1920" height="1080" alt="eride showing an editor, a web page and a git log tiled in one window">
+      <span class="play-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
+        <span>Play 15 s demo</span>
+      </span>
+    </button>
+  </figure>
+</section>
+
+<section class="strip">
+  <ul>
+    <li><b>Real</b> terminals</li>
+    <li><b>Full</b> browser + DevTools</li>
+    <li><b>Keyboard</b> first, which-key menu</li>
+    <li><b>GPU</b> rendered at your refresh rate</li>
+    <li><b>Linux</b> first</li>
+  </ul>
+</section>
+
+<section id="tour" class="tour">
+  <div class="split">
+    <div class="copy">
+      <h2>Tiles that follow you.</h2>
+      <p>New windows split the focused one, dwindle style. Hand the layout to a preset (grid, even, main
+      plus stack) when it gets messy, drag a divider when you want it exact, and keep several tabs of
+      layouts alive at once. Windows glide into their new places instead of jumping.</p>
+      <ul class="ticks">
+        <li>Up to 16 windows per tab: terminals, browsers, VNC views</li>
+        <li>Layout presets, resize and move from the keyboard</li>
+        <li>Layout, working directories and pages restored on start</li>
+      </ul>
+    </div>
+    <figure class="shot"><img src="media/layouts.jpg" width="1920" height="1080" loading="lazy" alt="Four terminals and a browser rearranged into a grid"></figure>
+  </div>
+
+  <div class="split flip">
+    <div class="copy">
+      <h2>A browser that belongs here.</h2>
+      <p>The browser is a first-class window, not a separate app. Open DevTools and it docks beside its page
+      as a group. Terminals and pages share one layout, one focus model and one set of keys, so you can
+      watch a dev server and the page it serves without leaving the window.</p>
+      <ul class="ticks">
+        <li>Full browser with Vimium built in</li>
+        <li>DevTools window grouped with its page automatically</li>
+        <li>Per-window user agents, downloads, permissions as popups</li>
+      </ul>
+    </div>
+    <figure class="shot"><img src="media/devtools.jpg" width="1920" height="1080" loading="lazy" alt="A page and its DevTools docked beside an editor and a terminal"></figure>
+  </div>
+
+  <div class="split">
+    <div class="copy">
+      <h2>Press space, see everything.</h2>
+      <p>A leader key opens a which-key menu: every command is a short chord, and the menu shows the next
+      keys as you go. It is one configurable tree, so it works as documentation, and it learns which
+      chords you use most.</p>
+      <ul class="ticks">
+        <li>Bindings are a tree in a plain ZON config file</li>
+        <li>Repeatable resize and focus keys at the root</li>
+        <li>Settings are rows in the same menu, no separate dialog</li>
+      </ul>
+    </div>
+    <figure class="shot"><img src="media/menu.jpg" width="1920" height="1080" loading="lazy" alt="The which-key menu open over an editor and a browser"></figure>
+  </div>
+
+  <div class="split flip">
+    <div class="copy">
+      <h2>Group what belongs together.</h2>
+      <p>Wrap windows in a named, coloured group: a server and its log, a page and its inspector, one
+      task. Zoom a group, give it its own layout, or stack windows in tabs inside it, while the rest of
+      the tab stays put.</p>
+      <ul class="ticks">
+        <li>Coloured borders, names and nesting</li>
+        <li>Group layouts, zoom and tabs inside a group</li>
+        <li>Per-group and per-window settings layers</li>
+      </ul>
+    </div>
+    <figure class="shot"><img src="media/groups.jpg" width="1920" height="1080" loading="lazy" alt="A coloured group of windows inside a larger layout"></figure>
+  </div>
+</section>
+
+<section id="features" class="features">
+  <h2 class="center">Built for the whole loop.</h2>
+  <div class="grid">
+    <article><h3>Real terminals</h3><p>A full VT engine with truecolor, Nerd Font glyphs, links you can Ctrl+click and an animated cursor.</p></article>
+    <article><h3>Native speed</h3><p>One GPU renderer at the display refresh rate. The browser and the shell never block a frame.</p></article>
+    <article><h3>Theme everything</h3><p>Semantic colour roles, live theme switching, animated shader backgrounds and frosted glass panes.</p></article>
+    <article><h3>Peers</h3><p>Start more than one eride. Each is a peer with its own profile, discoverable and scriptable from the others.</p></article>
+    <article><h3>Control socket</h3><p>Keys, text, actions, state and screenshots over a local socket, so anything can drive the window.</p></article>
+    <article><h3>Remote screens</h3><p>View-only VNC windows sit in the same tiling as everything else.</p></article>
+  </div>
+</section>
+
+<section id="agents" class="callout">
+  <div class="callout-inner">
+    <h2>Your agents get a seat.</h2>
+    <p>An <code>eride mcp</code> bridge exposes the window to MCP agents in a handful of cheap tools: read
+    the layout, run a command in a terminal and read its output, steer the browser, take a screenshot.
+    Agents that need a decision pop a question up in the window instead of hiding in an unfocused pane.</p>
+    <ul class="chips">
+      <li>MCP bridge</li><li>Agent approvals</li><li>Browser control over DevTools</li><li>Screenshots</li>
+    </ul>
+  </div>
+</section>
+
+<section id="stack" class="stack">
+  <div class="copy wide">
+    <h2>The stack, from metal to cloud.</h2>
+    <p>A strip of status icons in the tab bar tracks the layers you actually ship on: containers,
+    Kubernetes clusters and more. A glance shows what is healthy; a click opens the components, and
+    logs and shells open as windows next to your work.</p>
+  </div>
+  <figure class="strip-shot"><img src="media/strip.png" width="640" height="48" loading="lazy" alt="eride's tab bar with its row of stack status icons"></figure>
+  <ul class="ticks row">
+    <li>Docker containers with Compose grouping</li>
+    <li>Kubernetes contexts, nodes, pods and workloads</li>
+    <li>Providers report over the same control socket</li>
+  </ul>
+</section>
+
+<section class="closing">
+  <h2>Terminal. Browser. Tools.<br>One window.</h2>
+  <a class="btn primary big" href="#demo" data-play>Watch the demo</a>
+</section>
+
+</main>
+
+<footer>
+  <span>eride</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
