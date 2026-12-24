@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>eride: terminal, browser and tools in one keyboard-driven window</title>
-<meta name="description" content="eride puts real terminals, a full browser with DevTools and your stack's status in one tiling window that you drive from the keyboard, and lets your tools and agents talk to each other.">
+<title>eride: terminals and a browser, tiled in one window</title>
+<meta name="description" content="eride is a desktop app for Linux and macOS. Your shells, your editor and your pages sit side by side, and you move them with a few keys or the mouse.">
 <meta property="og:title" content="eride">
-<meta property="og:description" content="Terminal, browser and tools in one keyboard-driven window.">
-<meta property="og:image" content="https://eride.egonr.dev/media/hero.jpg">
+<meta property="og:description" content="Terminals and a browser, tiled in one window.">
+<meta property="og:image" content="https://eride.egonr.dev/media/link-preview.jpg">
 <meta property="og:url" content="https://eride.egonr.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#282a36">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23bfc85f' d='M1 1h7v14H1z'/%3E%3Cpath fill='%237aa2f7' d='M10 1h5v6h-5zM10 9h5v6h-5z'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#12131b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%237aa2f7' d='M1 1h8v14H1z'/%3E%3Cpath fill='%23ff9e64' d='M11 1h4v6h-4zM11 9h4v6h-4z'/%3E%3C/svg%3E">
 <link rel="preload" href="ubuntu-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
@@ -21,160 +21,141 @@
 <header class="bar">
   <a class="brand" href="#top">eride</a>
   <nav aria-label="Sections">
-    <a href="#tour">Tour</a>
-    <a href="#features">Features</a>
-    <a href="#agents">Agents</a>
-    <a href="#stack">Stack</a>
+    <a href="#tiles">Tiles</a>
+    <a href="#groups">Groups</a>
+    <a href="#browser">Browser</a>
+    <a href="#keys">Keys</a>
+    <a href="#looks">Looks</a>
   </nav>
-  <button class="keys" type="button" data-menu hidden>Menu <kbd>?</kbd></button>
+  <button class="menu-button" type="button" data-menu hidden>Menu <kbd>?</kbd></button>
 </header>
 
 <main>
 
 <section class="hero">
-  <h1>One window for everything you build with.</h1>
-  <div class="intro">
-    <p>eride tiles real terminals and a full browser, DevTools included, in a single
-    window you drive from the keyboard. Your shell, your editor, your pages and your agents sit side by
-    side and talk to each other.</p>
-    <div class="cta">
-      <a class="btn primary" href="#demo" data-play>Watch the demo</a>
-      <a class="btn" href="#features">See what it does</a>
-    </div>
+  <h1>Terminals and a browser, tiled in one window.</h1>
+  <div>
+    <p>eride is a desktop app for Linux and macOS. Your shells, your editor and your pages sit side by
+    side, and you move them with a few keys or the mouse.</p>
+    <a class="btn" href="#tour" data-play>Watch the tour <span>1 min</span></a>
   </div>
 </section>
 
-<div class="pane stage" id="demo">
-  <video src="media/demo.mp4" poster="media/hero.jpg" width="1920" height="1080" controls playsinline preload="none" aria-label="eride demo: an editor, a web page and a git log tiled in one window"></video>
-  <button class="play" type="button" data-play aria-label="Play the 15 second demo" hidden>
-    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Play 15 s demo</span>
-  </button>
+<!-- data-chapters / data-captions: "on" shows the row of chapters under the video / the captions
+     of media/tour.vtt over it. Both are ready and switched off. -->
+<div class="tile stage" id="tour" data-chapters="off" data-captions="off">
+  <div class="screen">
+    <video poster="media/start.webp" width="1920" height="1080" controls playsinline preload="none" aria-label="A one minute tour of eride, without sound: windows tile, group and move, a page is edited live, and the themes change">
+      <source src="media/tour.webm" type='video/webm; codecs="av01.0.09M.08"'>
+      <source src="media/tour.mp4" type="video/mp4">
+    </video>
+    <button class="play" type="button" data-play aria-label="Play the tour" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
+    </button>
+  </div>
+  <ol class="chapters" hidden></ol>
 </div>
 
-<ul class="facts">
-  <li>Real terminals</li>
-  <li>Full browser + DevTools</li>
-  <li>Keyboard first, which-key menu</li>
-  <li>GPU rendered at your refresh rate</li>
-  <li>Linux first</li>
-</ul>
-
-<section id="tour" class="tour" aria-label="Tour">
-  <article class="pane tiles">
-    <div class="shot"><img src="media/layouts.jpg" width="1920" height="1080" loading="lazy" alt="Four terminals and a browser rearranged into a grid"></div>
-    <div class="copy">
-      <div>
-        <h2>Tiles that follow you.</h2>
-        <p>New windows split the focused one, dwindle style. Hand the layout to a preset (grid, even, main
-      plus stack) when it gets messy, drag a divider when you want it exact, and keep several tabs of
-      layouts alive at once. Windows glide into their new places instead of jumping.</p>
-      </div>
-      <ul>
-        <li>Up to 16 windows per tab: terminals, browsers, VNC views</li>
-        <li>Layout presets, resize and move from the keyboard</li>
-        <li>Layout, working directories and pages restored on start</li>
-      </ul>
-    </div>
-  </article>
-  <article class="pane browser">
-    <div class="shot"><img src="media/devtools.jpg" width="1920" height="1080" loading="lazy" alt="A page and its DevTools docked beside an editor and a terminal"></div>
-    <div class="copy">
-      <div>
-        <h2>A browser that belongs here.</h2>
-        <p>The browser is a first-class window, not a separate app. Open DevTools and it docks beside its page
-      as a group. Terminals and pages share one layout, one focus model and one set of keys, so you can
-      watch a dev server and the page it serves without leaving the window.</p>
-      </div>
-      <ul>
-        <li>Full browser with Vimium built in</li>
-        <li>DevTools window grouped with its page automatically</li>
-        <li>Per-window user agents, downloads, permissions as popups</li>
-      </ul>
-    </div>
-  </article>
-  <article class="pane menu">
-    <div class="shot"><img src="media/menu.jpg" width="1920" height="1080" loading="lazy" alt="The which-key menu open over an editor and a browser"></div>
-    <div class="copy">
-      <div>
-        <h2>Press space, see everything.</h2>
-        <p>A leader key opens a which-key menu: every command is a short chord, and the menu shows the next
-      keys as you go. It is one configurable tree, so it works as documentation, and it learns which
-      chords you use most.</p>
-        <button class="btn" type="button" data-menu hidden>Try it on this page <kbd>?</kbd></button>
-      </div>
-      <ul>
-        <li>Bindings are a tree in a plain ZON config file</li>
-        <li>Repeatable resize and focus keys at the root</li>
-        <li>Settings are rows in the same menu, no separate dialog</li>
-      </ul>
-    </div>
-  </article>
-  <article class="pane groups">
-    <div class="shot"><img src="media/groups.jpg" width="1920" height="1080" loading="lazy" alt="A coloured group of windows inside a larger layout"></div>
-    <div class="copy">
-      <div>
-        <h2>Group what belongs together.</h2>
-        <p>Wrap windows in a named, coloured group: a server and its log, a page and its inspector, one
-      task. Zoom a group, give it its own layout, or stack windows in tabs inside it, while the rest of
-      the tab stays put.</p>
-      </div>
-      <ul>
-        <li>Coloured borders, names and nesting</li>
-        <li>Group layouts, zoom and tabs inside a group</li>
-        <li>Per-group and per-window settings layers</li>
-      </ul>
-    </div>
-  </article>
-</section>
-
-<section id="features" class="features">
-  <h2>Built for the whole loop.</h2>
-  <dl>
-    <div><dt>Real terminals</dt><dd>A full VT engine with truecolor, Nerd Font glyphs, links you can Ctrl+click and an animated cursor.</dd></div>
-    <div><dt>Native speed</dt><dd>One GPU renderer at the display refresh rate. The browser and the shell never block a frame.</dd></div>
-    <div><dt>Theme everything</dt><dd>Semantic colour roles, live theme switching, animated shader backgrounds and frosted glass panes.</dd></div>
-    <div><dt>Peers</dt><dd>Start more than one eride. Each is a peer with its own profile, discoverable and scriptable from the others.</dd></div>
-    <div><dt>Control socket</dt><dd>Keys, text, actions, state and screenshots over a local socket, so anything can drive the window.</dd></div>
-    <div><dt>Remote screens</dt><dd>View-only VNC windows sit in the same tiling as everything else.</dd></div>
-  </dl>
-</section>
-
-<section id="agents" class="pane agents">
-  <h2>Your agents get a seat.</h2>
-  <div>
-    <p>An <code>eride mcp</code> bridge exposes the window to MCP agents in a handful of cheap tools: read
-    the layout, run a command in a terminal and read its output, steer the browser, take a screenshot.
-    Agents that need a decision pop a question up in the window instead of hiding in an unfocused pane.</p>
+<section id="tiles" class="tiles">
+  <div class="tile copy">
+    <h2>Windows find their own place.</h2>
+    <p>A new window splits the one you are in. When it gets crowded, pick a layout: grid, even, or one
+    main window with a stack. Windows glide to their new places, so you never lose track of them.</p>
     <ul>
-      <li>MCP bridge</li>
-      <li>ACP</li>
-      <li>Agent approvals</li>
-      <li>Browser control over DevTools</li>
-      <li>Screenshots</li>
+      <li>Up to 16 windows in a tab, up to 81 tabs</li>
+      <li>Drag a divider, or resize with <kbd>Shift</kbd> and <kbd>h&nbsp;j&nbsp;k&nbsp;l</kbd> from the menu</li>
+      <li>Layout, folders, pages and scrollback come back on the next start</li>
     </ul>
+  </div>
+  <div class="tile"><img src="media/tiles.webp" width="1920" height="1080" loading="lazy" alt="A web page as the main window, with the server, the editor, the checks and the git history stacked beside it"></div>
+</section>
+
+<section id="groups" class="groups">
+  <div class="tile"><img src="media/groups.webp" width="1920" height="1080" loading="lazy" alt="An editor and its checks framed as one coloured group with two tabs, next to a page and its server"></div>
+  <div class="tile copy">
+    <h2>Keep a task together.</h2>
+    <p>Put a server, its log and its editor in one group with a name and a colour. A group moves as one,
+    has its own layout and its own tabs, and zooms out when you need the room.</p>
+  </div>
+  <div class="tile copy">
+    <h3>Hold <kbd>Ctrl</kbd> and drag.</h3>
+    <p>Drop a window on the edge of another to split it, on the middle to swap them. Drop a window or a
+    whole group on a tab to send it there, or pull a tab down into the layout.</p>
+  </div>
+  <div class="tile"><img src="media/drag.webp" width="1920" height="1080" loading="lazy" alt="A window being dragged; the half of the page it would take is lit"></div>
+</section>
+
+<section id="browser" class="browser">
+  <div class="tile copy">
+    <h2>A full browser, in a tile.</h2>
+    <p>Pages live in the same layout as your terminals. <kbd>Ctrl</kbd>+click a link in a terminal and it
+    opens in the browser beside it. Vimium is built in.</p>
+  </div>
+  <figure class="tile">
+    <img src="media/devtools.webp" width="1920" height="1080" loading="lazy" alt="DevTools open under a page, both inside one group">
+    <figcaption><b>DevTools</b> open beside their page, in one group with it.</figcaption>
+  </figure>
+  <figure class="tile">
+    <img src="media/address.webp" width="1200" height="600" loading="lazy" alt="The address box completing a page from four typed letters">
+    <figcaption><b>The address box</b> completes from your history as you type, and searches when it is not an address.</figcaption>
+  </figure>
+  <figure class="tile">
+    <img src="media/context.webp" width="1200" height="600" loading="lazy" alt="The right-click menu of a link">
+    <figcaption><b>Right-click</b> to open a link in a new tab or a new split, copy, or inspect.</figcaption>
+  </figure>
+</section>
+
+<section id="keys" class="keys">
+  <div class="tile"><img src="media/menu.webp" width="1200" height="675" loading="lazy" alt="The key menu open over an editor and a page"></div>
+  <div class="tile copy">
+    <h2>Press <kbd>Ctrl</kbd>+<kbd>Space</kbd> and read.</h2>
+    <p>A menu shows every key that works next. Follow it slowly, or type the keys quickly and it never
+    appears. All of it lives in one config file: change the keys, the leader, the tree.</p>
+    <p>Settings are in the same menu, and most apply at once.</p>
+    <button class="btn" type="button" data-menu hidden>Try it on this page <kbd>?</kbd></button>
   </div>
 </section>
 
-<section id="stack" class="pane stack">
-  <div class="status"><img src="media/strip.png" width="640" height="48" loading="lazy" alt="eride's tab bar with its row of stack status icons"></div>
-  <div class="copy">
-    <div>
-      <h2>The stack, from metal to cloud.</h2>
-      <p>A strip of status icons in the tab bar tracks the layers you actually ship on: containers,
-    Kubernetes clusters and more. A glance shows what is healthy; a click opens the components, and
-    logs and shells open as windows next to your work.</p>
+<section id="looks" class="looks">
+  <div class="intro">
+    <h2>Make it yours.</h2>
+    <p>Six themes are built in and the list shows each one live before you choose. Backgrounds are
+    animated on the graphics card and come to rest when you do. Rings that fill around a window are
+    neon, water or embers, to match.</p>
+  </div>
+  <div class="themes" role="group" aria-label="Theme" hidden>
+    <button type="button" data-theme="default" aria-pressed="true">default</button>
+    <button type="button" data-theme="nature" aria-pressed="false">nature</button>
+    <button type="button" data-theme="campfire" aria-pressed="false">campfire</button>
+  </div>
+  <div class="tile">
+    <div class="previews">
+      <figure id="look-default">
+        <img src="media/default.webp" width="1920" height="1080" loading="lazy" alt="eride in the default theme">
+        <figcaption>Quiet and dark. Nothing moves but what you move.</figcaption>
+      </figure>
+      <figure id="look-nature">
+        <img src="media/nature.webp" width="1920" height="1080" loading="lazy" alt="The same windows in the nature theme, wet glass over green leaves">
+        <figcaption>Leaves in the rain. Terminals are fogged glass, and a closing window runs off as water.</figcaption>
+      </figure>
+      <figure id="look-campfire">
+        <img src="media/campfire.webp" width="1920" height="1080" loading="lazy" alt="The same windows in the campfire theme, flames glowing behind them">
+        <figcaption>A low fire behind everything. Windows form from embers and burn away.</figcaption>
+      </figure>
     </div>
-    <ul>
-      <li>Docker containers with Compose grouping</li>
-      <li>Kubernetes contexts, nodes, pods and workloads</li>
-      <li>Providers report over the same control socket</li>
-    </ul>
   </div>
 </section>
 
-<section class="closing">
-  <h2>Terminal. Browser. Tools.<br>One window.</h2>
-  <a class="btn primary" href="#demo" data-play>Watch the demo</a>
+<section class="end">
+  <div class="tile copy">
+    <h2>At home on Linux and macOS.</h2>
+    <p>Made on Linux, drawn through Vulkan. Runs on Macs with Apple silicon through Metal, with the same
+    themes and effects.</p>
+  </div>
+  <div class="tile copy">
+    <h2>One window. Everything you were switching between.</h2>
+    <a class="btn" href="#tour" data-play>Watch the tour</a>
+  </div>
 </section>
 
 </main>
@@ -182,13 +163,15 @@
 <footer>eride</footer>
 
 <dialog id="whichkey" aria-label="Page menu">
-  <a href="#demo" data-key="d" data-play><kbd>d</kbd>demo</a>
-  <a href="#tour" data-key="t"><kbd>t</kbd>tour</a>
-  <a href="#features" data-key="f"><kbd>f</kbd>features</a>
-  <a href="#agents" data-key="a"><kbd>a</kbd>agents</a>
-  <a href="#stack" data-key="s"><kbd>s</kbd>stack</a>
-  <a href="#top" data-key="g"><kbd>g</kbd>top</a>
-  <form method="dialog"><button><kbd>esc</kbd>close</button></form>
+  <a href="#tour" data-key="v" data-play><kbd>v</kbd>video</a>
+  <a href="#tiles" data-key="t"><kbd>t</kbd>tiles</a>
+  <a href="#groups" data-key="g"><kbd>g</kbd>groups</a>
+  <a href="#browser" data-key="b"><kbd>b</kbd>browser</a>
+  <a href="#keys" data-key="k"><kbd>k</kbd>keys</a>
+  <a href="#looks" data-key="l"><kbd>l</kbd>looks</a>
+  <a href="#top" data-key="0"><kbd>0</kbd>top</a>
+  <button type="button" data-key="n" data-next-theme><kbd>n</kbd>next theme</button>
+  <p><kbd>h j k l</kbd> moves between the tiles <kbd>esc</kbd> closes</p>
 </dialog>
 
 </body>
