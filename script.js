@@ -2,7 +2,6 @@
 // and the three theme pictures stand below each other.
 const root = document.documentElement;
 const stage = document.getElementById("tour");
-const video = stage.querySelector("video");
 const cover = stage.querySelector(".play");
 const menu = document.getElementById("whichkey");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -11,26 +10,103 @@ const $$ = (selector) => [...document.querySelectorAll(selector)];
 root.classList.add("js");
 $$("[data-menu], .play, .themes").forEach((el) => { el.hidden = false; });
 
-// --- Video: native controls take over once the cover is gone
+// --- Video: the same tour once per theme. The takes share one timeline, so another theme can take
+// over at the moment the shown one is at.
+let video = stage.querySelector("video");
+const takes = { default: video };
+let markChapter = () => {};  // set once the chapters are there
+const captions = stage.dataset.captions === "on";
+
+/** Native controls take over once the cover is gone. */
 function uncover() {
   cover.hidden = true;
   video.controls = true;
 }
-video.controls = false;
-video.addEventListener("play", uncover);
+
+function equip(take) {
+  take.controls = false;
+  take.addEventListener("play", () => { if (take === video) uncover(); });
+  take.addEventListener("timeupdate", () => { if (take === video) markChapter(); });
+  if (!captions) return;
+  take.append(Object.assign(document.createElement("track"), {
+    kind: "captions", src: "media/tour.vtt", srclang: "en", label: "English", default: true,
+  }));
+}
+
+/** The take of a theme; made on first use, so a visitor loads only what is watched. */
+function takeOf(name) {
+  if (takes[name]) return takes[name];
+  const take = video.cloneNode(true);
+  take.querySelectorAll("track").forEach((track) => track.remove());
+  take.poster = `media/start-${name}.webp`;
+  take.querySelectorAll("source").forEach((source) => { source.src = source.src.replace(/tour-\w+/, `tour-${name}`); });
+  take.classList.add("waiting");
+  take.preload = "none";
+  equip(take);
+  video.after(take);
+  return (takes[name] = take);
+}
+
+const event = (target, name) => new Promise((done) => target.addEventListener(name, done, { once: true }));
+const frame = () => new Promise(requestAnimationFrame);
+
+/** Brings `take` to `time` with the picture ready to show. */
+async function seek(take, time) {
+  take.preload = "auto";
+  if (take.readyState < 1) {
+    const ready = event(take, "loadedmetadata");
+    if (take.networkState !== take.NETWORK_LOADING) take.load();
+    await ready;
+  }
+  const there = event(take, "seeked");
+  take.currentTime = Math.min(time, take.duration);
+  await there;
+  while (take.readyState < 3 && !take.ended && take.currentTime < take.duration) await frame();
+}
+
+let wanted = "default";
+async function watch(name) {
+  wanted = name;
+  const old = video;
+  const next = takeOf(name);
+  if (next === old) return;
+  const started = cover.hidden;
+  if (started) {
+    // The next take waits a little ahead, and starts when the shown one gets there.
+    for (let ahead = 0.25; ; ahead *= 2) {
+      const at = old.currentTime;
+      await seek(next, old.paused ? at : at + ahead);
+      if (wanted !== name || video !== old) return;
+      if (old.paused ? old.currentTime === at : old.currentTime <= next.currentTime + 0.02 || ahead > 4) break;
+    }
+    const apart = () => Math.abs(old.currentTime - next.currentTime);
+    const lead = apart();
+    while (!old.paused && old.currentTime < next.currentTime && apart() <= lead + 0.1) await frame();
+    if (wanted !== name || video !== old) return;
+    if (apart() > 0.3) return watch(name);  // a chapter or the scrubber was used meanwhile
+    next.volume = old.volume;
+    next.muted = old.muted;
+    next.playbackRate = old.playbackRate;
+    if (!old.paused) await next.play().catch(() => {});
+  }
+  const focused = document.activeElement === old;
+  video = next;
+  next.controls = started;
+  next.classList.remove("waiting");
+  old.classList.add("waiting");
+  old.controls = false;
+  markChapter();
+  if (focused) next.focus({ preventScroll: true });
+  setTimeout(() => { if (video !== old) old.pause(); }, 400);  // it fades out moving
+}
+
+equip(video);
 $$("[data-play]").forEach((el) => {
   el.addEventListener("click", () => {
     video.play().catch(uncover);
     if (el === cover) video.focus({ preventScroll: true });
   });
 });
-
-if (stage.dataset.captions === "on") {
-  const track = Object.assign(document.createElement("track"), {
-    kind: "captions", src: "media/tour.vtt", srclang: "en", label: "English", default: true,
-  });
-  video.append(track);
-}
 
 if (stage.dataset.chapters === "on") {
   const list = stage.querySelector(".chapters");
@@ -46,10 +122,11 @@ if (stage.dataset.chapters === "on") {
       list.append(item);
       return button;
     });
-    video.addEventListener("timeupdate", () => {
+    markChapter = () => {
       const now = chapters.findLastIndex(({ t }) => t <= video.currentTime + 0.05);
-      buttons.forEach((b, i) => b.toggleAttribute("aria-current", i === now));
-    });
+      buttons.forEach((b, i) => i === now && cover.hidden ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+    };
+    markChapter();
     list.hidden = false;
   });
 }
@@ -122,11 +199,16 @@ function step(key) {
 const looks = $$("[data-theme]");
 function wear(name) {
   root.dataset.look = name;
+  watch(name);
   looks.forEach((b) => b.setAttribute("aria-pressed", b.dataset.theme === name));
   $$(".previews figure").forEach((f) => f.classList.toggle("shown", f.id === `look-${name}`));
   document.querySelector("meta[name=theme-color]").content = getComputedStyle(root).getPropertyValue("--ground").trim();
 }
 looks.forEach((b) => b.addEventListener("click", () => wear(b.dataset.theme)));
+// once the tour has started, a take begins to load when the pointer or the focus reaches its button
+for (const type of ["pointerenter", "focus"]) {
+  looks.forEach((b) => b.addEventListener(type, () => { if (cover.hidden) takeOf(b.dataset.theme).preload = "auto"; }));
+}
 wear("default");
 
 // --- Which-key menu: "?" opens it, then one key acts

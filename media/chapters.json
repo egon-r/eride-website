@@ -5,26 +5,30 @@
  },
  {
   "name": "Groups",
-  "t": 7.8
+  "t": 8.0
  },
  {
   "name": "Keys",
-  "t": 14.3
+  "t": 15.0
  },
  {
   "name": "Browser",
-  "t": 21.3
+  "t": 22.1
  },
  {
   "name": "Edit and reload",
-  "t": 34.2
+  "t": 35.3
  },
  {
-  "name": "Nature",
-  "t": 40.2
+  "name": "Search",
+  "t": 41.5
  },
  {
-  "name": "Campfire",
-  "t": 50.1
+  "name": "Questions",
+  "t": 44.8
+ },
+ {
+  "name": "Effects",
+  "t": 48.2
  }
 ]

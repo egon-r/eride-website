@@ -43,13 +43,20 @@
   </div>
 </section>
 
-<!-- data-chapters / data-captions: "on" shows the row of chapters under the video / the captions
-     of media/tour.vtt over it. Both are ready and switched off. -->
-<div class="tile stage" id="tour" data-chapters="off" data-captions="off">
+<div class="themes" role="group" aria-label="Theme of the tour and this page" hidden>
+  <button type="button" data-theme="default" aria-pressed="true">default</button>
+  <button type="button" data-theme="nature" aria-pressed="false">nature</button>
+  <button type="button" data-theme="campfire" aria-pressed="false">campfire</button>
+</div>
+
+<!-- The tour is recorded once per theme on one timeline; the script switches between the takes.
+     data-chapters / data-captions: "on" shows the quiet row of chapters under the video / the
+     captions of media/tour.vtt over it. Chapters stay on; the recorder writes chapters.json. -->
+<div class="tile stage" id="tour" data-chapters="on" data-captions="off">
   <div class="screen">
-    <video poster="media/start.webp" width="1920" height="1080" controls playsinline preload="none" aria-label="A one minute tour of eride, without sound: windows tile, group and move, a page is edited live, and the themes change">
-      <source src="media/tour.webm" type='video/webm; codecs="av01.0.09M.08"'>
-      <source src="media/tour.mp4" type="video/mp4">
+    <video poster="media/start-default.webp" width="1920" height="1080" controls playsinline preload="none" aria-label="A one minute tour of eride, without sound: windows tile, group and move, a page is edited live, and a question is answered">
+      <source src="media/tour-default.webm" type='video/webm; codecs="av01.0.09M.08"'>
+      <source src="media/tour-default.mp4" type="video/mp4">
     </video>
     <button class="play" type="button" data-play aria-label="Play the tour" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>

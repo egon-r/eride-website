@@ -99,7 +99,13 @@ figcaption b { color: var(--text); }
 .hero p { font-size: 1.2rem; }
 .hero .btn { margin-top: 26px; }
 
-.screen { position: relative; }
+.screen { position: relative; display: grid; }
+.screen video { grid-area: 1 / 1; transition: opacity .35s; }
+/* The shown take fades in over the old one, which stays until it is covered */
+.screen .waiting { opacity: 0; visibility: hidden; transition: opacity 0s .35s, visibility 0s .35s; }
+.screen video:not(.waiting) { z-index: 1; }
+.play { z-index: 2; }
+.hero + .themes { margin-bottom: var(--gap); }
 .play {
   position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0;
   background: none; cursor: pointer;
@@ -109,15 +115,16 @@ figcaption b { color: var(--text); }
   background: var(--focus); fill: var(--ground); transition: background-color .15s;
 }
 .play:hover svg { background: var(--text); }
-.chapters { display: flex; overflow-x: auto; border-top: 2px solid var(--line); }
-.chapters li { flex: 1 0 auto; }
+/* Quiet on purpose: there for whoever looks for it. On a phone the row scrolls sideways. */
+.chapters { display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 8px; }
+.chapters li { flex: none; }
 .chapters button {
-  width: 100%; padding: 13px 16px; border: 0; border-top: 2px solid transparent; margin-top: -2px;
-  background: none; color: var(--soft); font: inherit; font-size: 1rem; cursor: pointer;
+  padding: 9px 10px; border: 0; background: none; color: var(--soft); opacity: .6;
+  font: inherit; font-size: .8rem; line-height: 1.4; white-space: nowrap; cursor: pointer; transition: opacity .15s;
 }
-.chapters button:hover, .chapters [aria-current] { color: var(--text); }
-.chapters [aria-current] { border-color: var(--focus); }
-.chapters :focus-visible { outline-offset: -4px; }
+.chapters button:hover, .chapters [aria-current] { opacity: 1; }
+.chapters [aria-current] { text-decoration: underline 1px var(--focus); text-underline-offset: 5px; }
+.chapters :focus-visible { opacity: 1; outline-offset: -3px; }
 
 .tiles { grid-template-columns: 1fr 1.9fr; }
 .groups { grid-template-columns: repeat(12, 1fr); }
