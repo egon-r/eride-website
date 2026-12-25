@@ -131,6 +131,23 @@ if (stage.dataset.chapters === "on") {
   });
 }
 
+// --- Loops: short silent clips that play while in view. With reduced motion they stay on their poster,
+// with the native controls to play them by hand.
+for (const loop of $$("video.loop")) {
+  let seen = false;
+  const run = () => {
+    loop.controls = still.matches;
+    if (still.matches || !seen) loop.pause();
+    else loop.play().catch(() => { loop.controls = true; });
+  };
+  new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; run(); }, { threshold: 0.4 }).observe(loop);
+  still.addEventListener("change", run);
+  // a click stops and starts it, as movement that lasts must be stoppable
+  loop.addEventListener("click", () => {
+    if (!loop.controls) loop.paused ? loop.play() : loop.pause();
+  });
+}
+
 // --- Focus ring: one ring glides from tile to tile, its leading edges ahead of the trailing ones
 const main = document.querySelector("main");
 const tiles = $$(".tile");

@@ -70,7 +70,7 @@ section { display: grid; gap: var(--gap); margin-top: clamp(72px, 11vw, 168px); 
   background: var(--pane); transition: border-color .35s, background-color .35s;
 }
 .tile:focus { outline: 0; }
-.tile:has(> img) { display: grid; align-content: center; background: #12131b; }  /* the pictures' own ground, for a row taller than one */
+.tile:has(> img, > video) { display: grid; align-content: center; background: #12131b; }  /* the pictures' own ground, for a row taller than one */
 .ring {
   position: absolute; z-index: 2; pointer-events: none; opacity: 0;
   border: 2px solid var(--focus); border-radius: var(--radius);
