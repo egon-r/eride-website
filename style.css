@@ -132,8 +132,9 @@ figcaption b { color: var(--text); }
 .browser { grid-template-columns: repeat(6, 1fr); }
 .browser > :nth-child(1) { grid-column: 1 / 3; }
 .browser > :nth-child(2) { grid-column: 3 / -1; }
-.browser > :nth-child(3) { grid-column: 1 / 4; }
-.browser > :nth-child(4) { grid-column: 4 / -1; }
+.browser > :nth-child(n+3) { grid-column: span 2; }
+.services { grid-template-columns: 1.55fr 1fr; }
+.agents { grid-template-columns: 1fr 1.55fr; }
 .keys { grid-template-columns: 1.55fr 1fr; }
 .end { grid-template-columns: 1fr 1.35fr; }
 
@@ -177,7 +178,7 @@ dialog p { grid-column: 1 / -1; padding: 10px 12px 0; font-size: .95rem; }
 @keyframes rise { from { transform: translateY(10px) scale(.98); opacity: 0; } }
 
 @media (max-width: 960px) {
-  section.hero, .tiles, .keys, .end, .looks .intro { grid-template-columns: minmax(0, 1fr); }
+  section.hero, .tiles, .services, .agents, .keys, .end, .looks .intro { grid-template-columns: minmax(0, 1fr); }
   .groups > *, .browser > :nth-child(-n+2) { grid-column: 1 / -1 !important; grid-row: auto !important; }
   .tiles > :last-child { order: -1; }
   .groups > :nth-child(4) { order: 1; }
@@ -191,6 +192,7 @@ dialog p { grid-column: 1 / -1; padding: 10px 12px 0; font-size: .95rem; }
   .tile > img, .previews img { aspect-ratio: 4 / 3; object-fit: cover; }
   .groups > :nth-child(1) img, .browser figure:nth-child(2) img { object-position: right; }
   .tiles img, .previews img, .keys img { object-position: left; }
+  .services img { object-position: right; }
   .browser figure:nth-child(3) img { object-position: 4% 0; }
   .themes { gap: 8px; }
   .themes button { flex: 1; justify-content: center; gap: 8px; padding: 12px 6px; }
