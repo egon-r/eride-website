@@ -21,6 +21,10 @@
   --ground: #14100e; --pane: #1c1613; --bar: #2a201b; --line: #493529;
   --text: #ead9c6; --soft: #b9a28d; --focus: #ff9e64; --warm: #fcc535;
 }
+[data-look="skeuomorphic"] {
+  --ground: #24211e; --pane: #3b3834; --bar: #34312e; --line: #5f5850;
+  --text: #f6efe4; --soft: #cdc1b0; --focus: #f0a63c; --warm: #ffd27a; --radius: 6px;
+}
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(52px + var(--gap)); }
@@ -158,9 +162,10 @@ figcaption b { color: var(--text); }
 [data-theme="default"] { --swatch: #7aa2f7; }
 [data-theme="nature"] { --swatch: #7ed39b; }
 [data-theme="campfire"] { --swatch: #ff9e64; }
+[data-theme="skeuomorphic"] { --swatch: #f0a63c; }
 .themes button:hover { color: var(--text); border-color: var(--soft); }
 .themes [aria-pressed="true"] { border-color: var(--focus); color: var(--text); }
-/* Without the script all three stand below each other */
+/* Without the script all of them stand below each other */
 .js .previews { display: grid; }
 .js .previews figure { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .35s, visibility .35s; }
 .js .previews .shown { visibility: visible; opacity: 1; }
