@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-look="glass">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>eride: terminals and a browser, tiled in one window</title>
-<meta name="description" content="eride is a desktop app for Linux and macOS. Your shells, your editor and your pages sit side by side, and you move them with a few keys or the mouse.">
+<title>eride: code, run and browse in one window</title>
+<meta name="description" content="eride is a desktop app for Linux and macOS. Neovim, your terminals and a browser share one layout, and you move between them with a few keys or the mouse.">
 <meta property="og:title" content="eride">
-<meta property="og:description" content="Terminals and a browser, tiled in one window.">
+<meta property="og:description" content="Code, run, browse. One window.">
 <meta property="og:image" content="https://eride.egonr.dev/media/link-preview.jpg">
 <meta property="og:url" content="https://eride.egonr.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#12131b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1024 1024%22%3E%3Cdefs%3E%3ClinearGradient id=%22a2s-pane%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23323b66%22/%3E%3Cstop offset=%221%22 stop-color=%22%2314182c%22/%3E%3C/linearGradient%3E%3CclipPath id=%22a2s-tile%22%3E%3Crect width=%221024%22 height=%221024%22 rx=%22224%22/%3E%3C/clipPath%3E%3CclipPath id=%22a2s-ball%22%3E%3Ccircle cx=%22512%22 cy=%22512%22 r=%22336%22/%3E%3C/clipPath%3E%3Cfilter id=%22a2s-glow%22 filterUnits=%22userSpaceOnUse%22 x=%22-120%22 y=%22-120%22 width=%221264%22 height=%221264%22%3E%3CfeGaussianBlur stdDeviation=%2234%22/%3E%3C/filter%3E%3Cpath id=%22a2s-seam%22 d=%22M416 -100V1124M416 672H1124%22/%3E%3C/defs%3E%3Cg clip-path=%22url%28%23a2s-tile%29%22 fill=%22none%22%3E%3Crect width=%221024%22 height=%221024%22 fill=%22url%28%23a2s-pane%29%22/%3E%3Cuse href=%22%23a2s-seam%22 stroke=%22%236f92ff%22 stroke-width=%22120%22 opacity=%22.85%22 filter=%22url%28%23a2s-glow%29%22/%3E%3Cuse href=%22%23a2s-seam%22 stroke=%22%23fff%22 stroke-width=%2264%22/%3E%3Ccircle cx=%22512%22 cy=%22512%22 r=%22376%22 fill=%22%2305060f%22/%3E%3Cg clip-path=%22url%28%23a2s-ball%29%22%3E%3Cpath d=%22M140 470Q380 384 600 384%22 stroke=%22%23fff%22 stroke-width=%2264%22/%3E%3Cpath d=%22M470 140Q600 512 470 884%22 stroke=%22%237a4dff%22 stroke-width=%2272%22/%3E%3Cpath d=%22M526 140Q632 512 526 884%22 stroke=%22%232fc8ff%22 stroke-width=%2272%22/%3E%3Cpath d=%22M704 140Q744 512 704 884%22 stroke=%22%23ff3a58%22 stroke-width=%2272%22/%3E%3Cpath d=%22M648 140Q704 512 648 884%22 stroke=%22%23ffc22e%22 stroke-width=%2272%22/%3E%3Cpath d=%22M590 140Q668 512 590 884%22 stroke=%22%23fff%22 stroke-width=%2268%22/%3E%3C/g%3E%3Ccircle cx=%22512%22 cy=%22512%22 r=%22340%22 stroke=%22%23a9bcff%22 stroke-width=%2232%22/%3E%3Cpath d=%22M176 560A340 340 0 0 1 452 177%22 stroke=%22%23fff%22 stroke-width=%2244%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#0a1022">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="ubuntu-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
@@ -19,14 +19,12 @@
 <body id="top">
 
 <header class="bar">
-  <a class="brand" href="#top">eride</a>
+  <a class="brand" href="#top"><img src="icon.svg" width="24" height="24" alt="">eride</a>
   <nav aria-label="Sections">
-    <a href="#tiles">Tiles</a>
-    <a href="#groups">Groups</a>
+    <a href="#neovim">Neovim</a>
     <a href="#browser">Browser</a>
-    <a href="#services">Services</a>
+    <a href="#workspace">Workspace</a>
     <a href="#agents">Agents</a>
-    <a href="#keys">Keys</a>
     <a href="#looks">Looks</a>
   </nav>
   <button class="menu-button" type="button" data-menu hidden>Menu <kbd>?</kbd></button>
@@ -35,177 +33,156 @@
 <main>
 
 <section class="hero">
-  <h1>Terminals and a browser, tiled in one window.</h1>
+  <h1>Code, run, browse. <span>One window.</span></h1>
   <div>
-    <p>eride is a desktop app for Linux and macOS. Your shells, your editor and your pages sit side by
-    side, and you move them with a few keys or the mouse.</p>
-    <a class="btn" href="#tour" data-play>Watch the tour <span>1 min</span></a>
+    <p>eride is a desktop app for Linux and macOS. Neovim, your terminals and a browser share one layout,
+    and you move between them with a few keys or the mouse.</p>
+    <a class="btn" href="#tour" data-play>Watch the tour <span>39 s</span></a>
   </div>
 </section>
 
-<div class="themes" role="group" aria-label="Theme of the tour and this page" hidden>
-  <button type="button" data-theme="default" aria-pressed="true">default</button>
-  <button type="button" data-theme="nature" aria-pressed="false">nature</button>
-  <button type="button" data-theme="campfire" aria-pressed="false">campfire</button>
-  <button type="button" data-theme="skeuomorphic" aria-pressed="false">skeuomorphic</button>
-</div>
-
-<!-- The tour is recorded once per theme on one timeline; the script switches between the takes.
-     data-chapters / data-captions: "on" shows the quiet row of chapters under the video / the
-     captions of media/tour.vtt over it. Chapters stay on; the recorder writes chapters.json. -->
-<div class="tile stage" id="tour" data-chapters="on" data-captions="off">
-  <div class="screen">
-    <video poster="media/start-default.webp" width="1920" height="1080" controls playsinline preload="none" aria-label="A one minute tour of eride, without sound: windows tile, group and move, a page is edited live, and a question is answered">
-      <source src="media/tour-default.webm" type='video/webm; codecs="av01.0.09M.08"'>
-      <source src="media/tour-default.mp4" type="video/mp4">
-    </video>
-    <button class="play" type="button" data-play aria-label="Play the tour" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
-    </button>
-  </div>
-  <ol class="chapters" hidden></ol>
-</div>
-
-<section id="tiles" class="tiles">
-  <div class="tile copy">
-    <h2>Windows find their own place.</h2>
-    <p>A new window splits the one you are in. When it gets crowded, pick a layout: grid, even, or one
-    main window with a stack. Windows glide to their new places, so you never lose track of them.</p>
-    <ul>
-      <li>Up to 16 windows in a tab, up to 81 tabs</li>
-      <li>Drag a divider, or resize with <kbd>Shift</kbd> and <kbd>h&nbsp;j&nbsp;k&nbsp;l</kbd> from the menu</li>
-      <li>Layout, folders, pages and scrollback come back on the next start</li>
-    </ul>
-  </div>
-  <div class="tile"><img src="media/tiles.webp" width="1920" height="1080" loading="lazy" alt="A web page as the main window, with the server, the editor, the checks and the git history stacked beside it"></div>
-</section>
-
-<section id="groups" class="groups">
-  <div class="tile"><img src="media/groups.webp" width="1920" height="1080" loading="lazy" alt="An editor and its checks framed as one coloured group with two tabs, next to a page and its server"></div>
-  <div class="tile copy">
-    <h2>Keep a task together.</h2>
-    <p>Put a server, its log and its editor in one group with a name and a colour. A group moves as one,
-    has its own layout and its own tabs, and zooms out when you need the room.</p>
-  </div>
-  <div class="tile copy">
-    <h3>Hold <kbd>Ctrl</kbd> and drag.</h3>
-    <p>Drop a window on the edge of another to split it, on the middle to swap them. Drop a window or a
-    whole group on a tab to send it there, or pull a tab down into the layout.</p>
-  </div>
-  <div class="tile">
-    <video class="loop" poster="media/drag.webp" width="1920" height="1080" controls muted loop playsinline preload="none" aria-label="A silent loop: with Ctrl held, a group of editor and checks is dragged onto another tab, then a tab is dragged down into the layout and lands as a group">
-      <source src="media/drag.webm" type='video/webm; codecs="av01.0.09M.08"'>
-      <source src="media/drag.mp4" type="video/mp4">
-    </video>
-  </div>
-</section>
-
-<section id="browser" class="browser">
-  <div class="tile copy">
-    <h2>A full browser, in a tile.</h2>
-    <p>Pages live in the same layout as your terminals. <kbd>Ctrl</kbd>+click a link in a terminal and it
-    opens in the browser beside it. Vimium is built in.</p>
-  </div>
-  <figure class="tile">
-    <img src="media/devtools.webp" width="1920" height="1080" loading="lazy" alt="DevTools open under a page, both inside one group">
-    <figcaption><b>DevTools</b> open beside their page, in one group with it.</figcaption>
-  </figure>
-  <figure class="tile">
-    <img src="media/address.webp" width="1200" height="600" loading="lazy" alt="The address box completing a page from four typed letters">
-    <figcaption><b>The address box</b> completes from your history as you type, and searches when it is not an address.</figcaption>
-  </figure>
-  <figure class="tile">
-    <img src="media/context.webp" width="1200" height="600" loading="lazy" alt="The right-click menu of a link">
-    <figcaption><b>Right-click</b> to open a link in a new tab or a new split, copy, or inspect.</figcaption>
-  </figure>
-  <figure class="tile">
-    <img src="media/phone.webp" width="1280" height="640" loading="lazy" alt="The page shown at a phone's size, beside its server's log">
-    <figcaption><b>The phone view</b> shows a page the way a phone would.</figcaption>
-  </figure>
-</section>
-
-<section id="services" class="services">
-  <div class="tile"><img src="media/explorer.webp" width="1280" height="720" loading="lazy" alt="The explorer beside a server's log: containers, images, nodes and pods, with a stopped container selected and its links listed"></div>
-  <div class="tile copy">
-    <h2>See what is running.</h2>
-    <p>The explorer lists your Docker containers and Kubernetes pods, and what belongs to what: a pod to
-    its image, a published port to the page that shows it.</p>
-    <p>Open a log or a shell from the list. Stopping or removing something always asks first.</p>
-  </div>
-</section>
-
-<section id="agents" class="agents">
-  <div class="tile copy">
-    <h2>Agents ask. You answer.</h2>
-    <p>Coding agents can split windows, read a terminal and use the browser through MCP. When one needs a
-    decision, it asks in a popup and waits.</p>
-    <p>Mark a window private and no agent or script can read it. Only you can lift the mark.</p>
-  </div>
-  <div class="tile"><img src="media/question.webp" width="1200" height="675" loading="lazy" alt="A popup asks: The checks passed. Deploy tidepool now? With the buttons Deploy and Not yet"></div>
-</section>
-
-<section id="keys" class="keys">
-  <div class="tile"><img src="media/menu.webp" width="1200" height="675" loading="lazy" alt="The key menu open over an editor and a page"></div>
-  <div class="tile copy">
-    <h2>Press <kbd>Ctrl</kbd>+<kbd>Space</kbd> and read.</h2>
-    <p>A menu shows every key that works next. Follow it slowly, or type the keys quickly and it never
-    appears. All of it lives in one config file: change the keys, the leader, the tree.</p>
-    <p>Settings are in the same menu, and most apply at once.</p>
-    <button class="btn" type="button" data-menu hidden>Try it on this page <kbd>?</kbd></button>
-  </div>
-  <div class="tile"><img src="media/search.webp" width="1200" height="675" loading="lazy" alt="The search for glass, listing settings with their keys"></div>
-  <div class="tile copy">
-    <h3>Or type what you want.</h3>
-    <p>Search finds every command and setting, and shows its keys for next time. A second list finds any
-    window or tab by name.</p>
-  </div>
-</section>
-
-<section id="looks" class="looks">
-  <div class="intro">
-    <h2>Make it yours.</h2>
-    <p>The theme list shows each one live before you choose. Backgrounds are
-    animated on the graphics card and come to rest when you do. Rings that fill around a window are
-    neon, water or embers, to match.</p>
-  </div>
-  <div class="themes" role="group" aria-label="Theme" hidden>
-    <button type="button" data-theme="default" aria-pressed="true">default</button>
+<!-- Every loop, picture and tour is recorded once per theme, as <name>-<theme>; the script swaps them
+     when a theme is picked. The tours share one timeline, so it can switch while one plays.
+     data-chapters / data-captions: "on" shows the quiet row of chapters under the tour / the captions
+     of media/tour.vtt over it. -->
+<div class="stage-row">
+  <div class="themes" role="group" aria-label="Theme of the recordings and this page" hidden>
+    <button type="button" data-theme="glass" aria-pressed="true">glass</button>
     <button type="button" data-theme="nature" aria-pressed="false">nature</button>
     <button type="button" data-theme="campfire" aria-pressed="false">campfire</button>
     <button type="button" data-theme="skeuomorphic" aria-pressed="false">skeuomorphic</button>
+    <button type="button" data-theme="default" aria-pressed="false">default</button>
   </div>
-  <div class="tile">
-    <div class="previews">
-      <figure id="look-default">
-        <img src="media/default.webp" width="1920" height="1080" loading="lazy" alt="eride in the default theme">
-        <figcaption>Quiet and dark. Nothing moves but what you move.</figcaption>
-      </figure>
-      <figure id="look-nature">
-        <img src="media/nature.webp" width="1920" height="1080" loading="lazy" alt="The same windows in the nature theme, wet glass over green leaves">
-        <figcaption>Leaves in the rain. Terminals are fogged glass, and a closing window runs off as water.</figcaption>
-      </figure>
-      <figure id="look-campfire">
-        <img src="media/campfire.webp" width="1920" height="1080" loading="lazy" alt="The same windows in the campfire theme, flames glowing behind them">
-        <figcaption>A low fire behind everything. Windows form from embers and burn away.</figcaption>
-      </figure>
-      <figure id="look-skeuomorphic">
-        <img src="media/skeuomorphic.webp" width="1920" height="1080" loading="lazy" alt="The same windows in the skeuomorphic theme, brushed metal with bevelled keys over a woven ground">
-        <figcaption>Brushed metal and keys you want to press. Tabs are keys, the status strip a well.</figcaption>
-      </figure>
+  <div class="tile stage" id="tour" data-chapters="on" data-captions="off">
+    <div class="screen">
+      <video class="loop" data-clip="open" poster="media/open-glass.webp" width="1600" height="900" controls muted loop playsinline preload="none" aria-label="A silent loop: a page, Neovim, a server and its checks in one window; keys from the menu rearrange them">
+      <source src="media/open-glass.webm" type='video/webm; codecs="av01.0.08M.08"'>
+      <source src="media/open-glass.mp4" type="video/mp4">
+    </video>
+      <video class="tour" poster="media/start-glass.webp" width="1920" height="1080" controls playsinline preload="none" aria-label="A short tour of eride, without sound: a file is found and changed, the page beside it reloads, windows are grouped and moved, and a question is answered">
+        <source src="media/tour-glass.webm" type='video/webm; codecs="av01.0.09M.08"'>
+        <source src="media/tour-glass.mp4" type="video/mp4">
+      </video>
     </div>
+    <ol class="chapters" hidden></ol>
+  </div>
+</div>
+
+<section id="neovim" class="wide">
+  <div class="copy">
+    <h2>Neovim, as a window of its own.</h2>
+    <div>
+      <p>It is real Neovim, and it comes with eride. The command line, the messages and the file picker are
+      drawn by eride, in the colours of your theme.</p>
+      <p><kbd>Ctrl</kbd>+<kbd>Space</kbd> <kbd>f</kbd> <kbd>f</kbd> finds a file, and shows it before you open it.</p>
+    </div>
+  </div>
+  <div class="tile"><video class="loop" data-clip="neovim" poster="media/neovim-glass.webp" width="1600" height="900" controls muted loop playsinline preload="none" aria-label="A silent loop: the file picker opens over Neovim and previews each file, one is opened, and the command line goes back to the first">
+      <source src="media/neovim-glass.webm" type='video/webm; codecs="av01.0.08M.08"'>
+      <source src="media/neovim-glass.mp4" type="video/mp4">
+    </video></div>
+</section>
+
+<section id="browser" class="split">
+  <div class="tile"><video class="loop" data-clip="browser" poster="media/browser-glass.webp" width="1600" height="900" controls muted loop playsinline preload="none" aria-label="A silent loop: a colour is changed in Neovim and saved, the page beside it reloads in that colour, and DevTools open next to the page">
+      <source src="media/browser-glass.webm" type='video/webm; codecs="av01.0.08M.08"'>
+      <source src="media/browser-glass.mp4" type="video/mp4">
+    </video></div>
+  <div class="copy">
+    <h2>Your page, next to its code.</h2>
+    <p>Save, and see it. Pages live in the same layout as your editor and your server, and DevTools open in
+    one group with their page.</p>
+    <p><kbd>Ctrl</kbd>+click a link in a terminal and it opens in the browser beside it. Vimium is built in.</p>
+  </div>
+</section>
+
+<section id="workspace" class="split flip">
+  <div class="copy">
+    <h2>Keep a task together.</h2>
+    <p>Put an editor and its checks in one group, with a name and a colour. Hold <kbd>Ctrl</kbd> and drag it
+    to another tab, or pull a tab down into the layout.</p>
+    <p><kbd>Ctrl</kbd>+<kbd>Tab</kbd> walks back through your windows, in any tab, and previews each one.</p>
+  </div>
+  <div class="tile"><video class="loop" data-clip="groups" poster="media/groups-glass.webp" width="1600" height="900" controls muted loop playsinline preload="none" aria-label="A silent loop: Ctrl and Tab pick a window from a list with a preview; then, with Ctrl held, a group is dragged onto another tab and a tab is dragged down into the layout">
+      <source src="media/groups-glass.webm" type='video/webm; codecs="av01.0.08M.08"'>
+      <source src="media/groups-glass.mp4" type="video/mp4">
+    </video></div>
+</section>
+
+<section id="agents" class="split">
+  <div class="copy">
+    <h2>Agents ask. You answer.</h2>
+    <p>When an agent needs a decision, a card appears and leaves your keyboard alone. Open it when you are
+    ready, choose, and the answer goes back to the window that asked.</p>
+    <p>Turn agent control on for this. Questions work with a fork of the omp agent today, and your own scripts
+    can ask the same way. Through MCP, agents can also open windows, read terminals and use the browser.</p>
+  </div>
+  <div class="tile"><video class="loop" data-clip="agents" poster="media/agents-glass.webp" width="1600" height="900" controls muted loop playsinline preload="none" aria-label="A silent loop: a script reports its checks and asks where to deploy; a card appears, opens as a dialog with the changed line, and the answer shows up in the terminal that asked">
+      <source src="media/agents-glass.webm" type='video/webm; codecs="av01.0.08M.08"'>
+      <source src="media/agents-glass.mp4" type="video/mp4">
+    </video></div>
+</section>
+
+<section id="looks" class="looks">
+  <div class="copy">
+    <h2>Glass, rain or fire.</h2>
+    <p>Pick one, and this page and every recording on it follow. eride has more of them, most in dark and in
+    light, and shows each one live before you choose.</p>
+  </div>
+  <div class="themes" role="group" aria-label="Theme" hidden>
+    <button type="button" data-theme="glass" aria-pressed="true">glass</button>
+    <button type="button" data-theme="nature" aria-pressed="false">nature</button>
+    <button type="button" data-theme="campfire" aria-pressed="false">campfire</button>
+    <button type="button" data-theme="skeuomorphic" aria-pressed="false">skeuomorphic</button>
+    <button type="button" data-theme="default" aria-pressed="false">default</button>
+  </div>
+  <figure class="tile">
+    <video class="loop" data-clip="looks" poster="media/looks-glass.webp" width="1600" height="900" controls muted loop playsinline preload="none" aria-label="A silent loop, close up: the pointer passes along the edge of a window, the window is dragged to another place, and another one opens and closes">
+      <source src="media/looks-glass.webm" type='video/webm; codecs="av01.0.08M.08"'>
+      <source src="media/looks-glass.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <p data-look-text="glass"><b>Glass.</b> A thin, bright edge, and what lies behind bends through it. The reflections shift a little with your pointer.</p>
+      <p data-look-text="nature"><b>Nature.</b> Leaves in the rain. Terminals are fogged glass, and a closing window runs off as water.</p>
+      <p data-look-text="campfire"><b>Campfire.</b> A low fire behind everything. Windows form from embers and burn away.</p>
+      <p data-look-text="skeuomorphic"><b>Skeuomorphic.</b> Brushed metal and keys you want to press. Tabs are keys, the status strip a well.</p>
+      <p data-look-text="default"><b>Default.</b> Quiet and dark. Nothing moves but what you move.</p>
+    </figcaption>
+  </figure>
+</section>
+
+<section id="more" class="more">
+  <h2>And around it.</h2>
+  <figure class="tile">
+    <img data-pic src="media/search-glass.webp" width="1280" height="720" loading="lazy" alt="The search open over a terminal and a page, listing settings that match the word glass, with their keys">
+    <figcaption><b>Every key is on the menu.</b> <kbd>Ctrl</kbd>+<kbd>Space</kbd> shows what works next, and search finds any command or setting.
+    <button class="link" type="button" data-menu hidden>Try a menu on this page <kbd>?</kbd></button></figcaption>
+  </figure>
+  <figure class="tile">
+    <img data-pic src="media/explorer-glass.webp" width="1280" height="720" loading="lazy" alt="The explorer beside a server's log, listing containers, images, nodes and pods">
+    <figcaption><b>See what is running.</b> Docker containers and Kubernetes pods in one list. Open a log or a shell from it.</figcaption>
+  </figure>
+  <figure class="tile">
+    <img data-pic src="media/inbox-glass.webp" width="1280" height="720" loading="lazy" alt="The inbox: a deploy that waits for an answer at the top, finished checks and a backup below it">
+    <figcaption><b>One inbox for everything.</b> Programs that wait for you, finished commands and messages from every tab, with what needs you on top.</figcaption>
+  </figure>
+  <div class="tile note">
+    <h3>Some windows stay private.</h3>
+    <p>Mark a window private and no agent or script can read it or type in it. Only you can lift the mark.</p>
+  </div>
+  <div class="tile note">
+    <h3>Back where you left off.</h3>
+    <p>Tabs, layout, folders, pages and the text in your terminals are there again on the next start.</p>
   </div>
 </section>
 
 <section class="end">
-  <div class="tile copy">
+  <div>
     <h2>At home on Linux and macOS.</h2>
     <p>Made on Linux, drawn through Vulkan. Runs on Macs with Apple silicon through Metal, with the same
-    themes and effects.</p>
+    themes.</p>
   </div>
-  <div class="tile copy">
-    <h2>One window. Everything you were switching between.</h2>
-    <a class="btn" href="#tour" data-play>Watch the tour</a>
-  </div>
+  <a class="btn" href="#tour" data-play>Watch the tour</a>
 </section>
 
 </main>
@@ -214,10 +191,10 @@
 
 <dialog id="whichkey" aria-label="Page menu">
   <a href="#tour" data-key="v" data-play><kbd>v</kbd>video</a>
-  <a href="#tiles" data-key="t"><kbd>t</kbd>tiles</a>
-  <a href="#groups" data-key="g"><kbd>g</kbd>groups</a>
+  <a href="#neovim" data-key="e"><kbd>e</kbd>neovim</a>
   <a href="#browser" data-key="b"><kbd>b</kbd>browser</a>
-  <a href="#keys" data-key="k"><kbd>k</kbd>keys</a>
+  <a href="#workspace" data-key="w"><kbd>w</kbd>workspace</a>
+  <a href="#agents" data-key="a"><kbd>a</kbd>agents</a>
   <a href="#looks" data-key="l"><kbd>l</kbd>looks</a>
   <a href="#top" data-key="0"><kbd>0</kbd>top</a>
   <button type="button" data-key="n" data-next-theme><kbd>n</kbd>next theme</button>

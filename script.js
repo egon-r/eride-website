@@ -1,31 +1,36 @@
-// What needs this script is hidden in the markup; without it the video keeps its native controls
-// and the three theme pictures stand below each other.
+// What needs this script is hidden in the markup; without it every video keeps its native controls and
+// shows the glass theme.
 const root = document.documentElement;
 const stage = document.getElementById("tour");
-const cover = stage.querySelector(".play");
 const menu = document.getElementById("whichkey");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 
 root.classList.add("js");
-$$("[data-menu], .play, .themes").forEach((el) => { el.hidden = false; });
+$$("[data-menu], .themes").forEach((el) => { el.hidden = false; });
 
-// --- Video: the same tour once per theme. The takes share one timeline, so another theme can take
-// over at the moment the shown one is at.
-let video = stage.querySelector("video");
-const takes = { default: video };
+/** The same recording in another theme: media/<name>-<theme>.<type> */
+const inTheme = (url, name) => url.replace(/-[a-z]+(?=\.\w+$)/, `-${name}`);
+
+// --- The tour: recorded once per theme on one timeline, so another theme can take over at the moment the
+// shown one is at. It stays behind the opening loop until somebody asks for it.
+let video = stage.querySelector(".tour");
+const takes = { glass: video };
 let markChapter = () => {};  // set once the chapters are there
 const captions = stage.dataset.captions === "on";
+const touring = () => stage.classList.contains("touring");
 
-/** Native controls take over once the cover is gone. */
-function uncover() {
-  cover.hidden = true;
+function startTour(time) {
+  stage.classList.add("touring");
+  stage.querySelector(".loop").pause();
   video.controls = true;
+  video.preload = "auto";
+  if (time !== undefined) video.currentTime = time;
+  video.play().catch(() => {});
 }
 
 function equip(take) {
   take.controls = false;
-  take.addEventListener("play", () => { if (take === video) uncover(); });
   take.addEventListener("timeupdate", () => { if (take === video) markChapter(); });
   if (!captions) return;
   take.append(Object.assign(document.createElement("track"), {
@@ -38,8 +43,8 @@ function takeOf(name) {
   if (takes[name]) return takes[name];
   const take = video.cloneNode(true);
   take.querySelectorAll("track").forEach((track) => track.remove());
-  take.poster = `media/start-${name}.webp`;
-  take.querySelectorAll("source").forEach((source) => { source.src = source.src.replace(/tour-\w+/, `tour-${name}`); });
+  take.poster = inTheme(take.poster, name);
+  take.querySelectorAll("source").forEach((source) => { source.src = inTheme(source.src, name); });
   take.classList.add("waiting");
   take.preload = "none";
   equip(take);
@@ -64,13 +69,13 @@ async function seek(take, time) {
   while (take.readyState < 3 && !take.ended && take.currentTime < take.duration) await frame();
 }
 
-let wanted = "default";
+let wanted = "glass";
 async function watch(name) {
   wanted = name;
   const old = video;
   const next = takeOf(name);
   if (next === old) return;
-  const started = cover.hidden;
+  const started = touring();
   if (started) {
     // The next take waits a little ahead, and starts when the shown one gets there.
     for (let ahead = 0.25; ; ahead *= 2) {
@@ -101,12 +106,10 @@ async function watch(name) {
 }
 
 equip(video);
-$$("[data-play]").forEach((el) => {
-  el.addEventListener("click", () => {
-    video.play().catch(uncover);
-    if (el === cover) video.focus({ preventScroll: true });
-  });
-});
+$$("[data-play]").forEach((el) => el.addEventListener("click", () => {
+  startTour();
+  video.focus({ preventScroll: true });
+}));
 
 if (stage.dataset.chapters === "on") {
   const list = stage.querySelector(".chapters");
@@ -114,8 +117,7 @@ if (stage.dataset.chapters === "on") {
     const buttons = chapters.map(({ name, t }) => {
       const button = Object.assign(document.createElement("button"), { type: "button", textContent: name });
       button.addEventListener("click", () => {
-        video.currentTime = t;
-        video.play().catch(uncover);
+        startTour(t);
       });
       const item = document.createElement("li");
       item.append(button);
@@ -124,28 +126,58 @@ if (stage.dataset.chapters === "on") {
     });
     markChapter = () => {
       const now = chapters.findLastIndex(({ t }) => t <= video.currentTime + 0.05);
-      buttons.forEach((b, i) => i === now && cover.hidden ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+      buttons.forEach((b, i) => i === now && touring() ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
     };
     markChapter();
     list.hidden = false;
-  });
+  }).catch(() => {});
 }
 
-// --- Loops: short silent clips that play while in view. With reduced motion they stay on their poster,
-// with the native controls to play them by hand.
-for (const loop of $$("video.loop")) {
+// --- Loops: short silent clips that play while in view, each with a button that stops it. With reduced
+// motion they stay on their poster until they are started by hand.
+const icons = { pause: "M6 4h4v16H6zM14 4h4v16h-4z", play: "M7 4v16l13-8z" };
+const loops = $$("video.loop").map((clip) => {
+  const frame = document.createElement("div");
+  frame.className = "clip";
+  clip.before(frame);
+  const button = Object.assign(document.createElement("button"), { type: "button", className: "pause" });
+  frame.append(clip, button);
+  clip.controls = false;
   let seen = false;
+  let stopped = still.matches;
   const run = () => {
-    loop.controls = still.matches;
-    if (still.matches || !seen) loop.pause();
-    else loop.play().catch(() => { loop.controls = true; });
+    const on = seen && !stopped && !(clip.closest(".stage") && touring());
+    if (on) {
+      clip.preload = "auto";  // with "none", WebKit can take play() early in a page load and never fetch
+      clip.play().catch(() => {});
+    } else clip.pause();
+    button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${stopped ? icons.play : icons.pause}"/></svg>`;
+    button.setAttribute("aria-label", stopped ? "Play this loop" : "Stop this loop");
   };
-  new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; run(); }, { threshold: 0.4 }).observe(loop);
-  still.addEventListener("change", run);
-  // a click stops and starts it, as movement that lasts must be stoppable
-  loop.addEventListener("click", () => {
-    if (!loop.controls) loop.paused ? loop.play() : loop.pause();
-  });
+  new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; run(); }, { threshold: 0.3 }).observe(clip);
+  still.addEventListener("change", () => { stopped = still.matches; run(); });
+  button.addEventListener("click", () => { stopped = !stopped; run(); });
+  run();
+  return { clip, run };
+});
+
+/** Resolves once a picture is there to be shown, or cannot be. */
+const loaded = (src) => Object.assign(new Image(), { src }).decode().catch(() => {});
+
+/** Every loop and picture in another theme, swapped when its first frame has arrived. */
+function dress(name) {
+  for (const { clip, run } of loops) {
+    const poster = inTheme(clip.poster, name);
+    if (poster === clip.poster) continue;
+    loaded(poster).then(() => {
+      if (root.dataset.look !== name) return;
+      clip.poster = poster;
+      clip.querySelectorAll("source").forEach((source) => { source.src = inTheme(source.src, name); });
+      clip.load();
+      run();
+    });
+  }
+  for (const picture of $$("img[data-pic]")) picture.src = inTheme(picture.src, name);
 }
 
 // --- Focus ring: one ring glides from tile to tile, its leading edges ahead of the trailing ones
@@ -212,21 +244,20 @@ function step(key) {
   return best?.tile;
 }
 
-// --- Looks: a button changes the picture and the colours of the page
+// --- Looks: a button changes the recordings and the colours of the page
 const looks = $$("[data-theme]");
 function wear(name) {
   root.dataset.look = name;
   watch(name);
   looks.forEach((b) => b.setAttribute("aria-pressed", b.dataset.theme === name));
-  $$(".previews figure").forEach((f) => f.classList.toggle("shown", f.id === `look-${name}`));
+  dress(name);
   document.querySelector("meta[name=theme-color]").content = getComputedStyle(root).getPropertyValue("--ground").trim();
 }
 looks.forEach((b) => b.addEventListener("click", () => wear(b.dataset.theme)));
 // once the tour has started, a take begins to load when the pointer or the focus reaches its button
 for (const type of ["pointerenter", "focus"]) {
-  looks.forEach((b) => b.addEventListener(type, () => { if (cover.hidden) takeOf(b.dataset.theme).preload = "auto"; }));
+  looks.forEach((b) => b.addEventListener(type, () => { if (touring()) takeOf(b.dataset.theme).preload = "auto"; }));
 }
-wear("default");
 
 // --- Which-key menu: "?" opens it, then one key acts
 $$("[data-menu]").forEach((el) => el.addEventListener("click", () => menu.showModal()));

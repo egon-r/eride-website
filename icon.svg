@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <title>eride round 2, a2 for 16 and 32 px: white gaps outside, three colours inside</title>
+  <defs>
+    <linearGradient id="a2s-pane" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#323b66"/><stop offset="1" stop-color="#14182c"/></linearGradient>
+    <clipPath id="a2s-tile"><rect width="1024" height="1024" rx="224"/></clipPath>
+    <clipPath id="a2s-ball"><circle cx="512" cy="512" r="336"/></clipPath>
+    <filter id="a2s-glow" filterUnits="userSpaceOnUse" x="-120" y="-120" width="1264" height="1264"><feGaussianBlur stdDeviation="34"/></filter>
+    <path id="a2s-seam" d="M416 -100V1124M416 672H1124"/>
+  </defs>
+  <g clip-path="url(#a2s-tile)" fill="none">
+    <rect width="1024" height="1024" fill="url(#a2s-pane)"/>
+    <use href="#a2s-seam" stroke="#6f92ff" stroke-width="120" opacity=".85" filter="url(#a2s-glow)"/><use href="#a2s-seam" stroke="#fff" stroke-width="64"/>
+    <circle cx="512" cy="512" r="376" fill="#05060f"/>
+    <g clip-path="url(#a2s-ball)">
+      <path d="M140 470Q380 384 600 384" stroke="#fff" stroke-width="64"/>
+      <path d="M470 140Q600 512 470 884" stroke="#7a4dff" stroke-width="72"/><path d="M526 140Q632 512 526 884" stroke="#2fc8ff" stroke-width="72"/><path d="M704 140Q744 512 704 884" stroke="#ff3a58" stroke-width="72"/><path d="M648 140Q704 512 648 884" stroke="#ffc22e" stroke-width="72"/><path d="M590 140Q668 512 590 884" stroke="#fff" stroke-width="68"/>
+    </g>
+    <circle cx="512" cy="512" r="340" stroke="#a9bcff" stroke-width="32"/>
+    <path d="M176 560A340 340 0 0 1 452 177" stroke="#fff" stroke-width="44" stroke-linecap="round"/>
+  </g>
+</svg>

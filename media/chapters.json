@@ -1,34 +1,26 @@
 [
  {
-  "name": "Tiles",
+  "name": "Run",
   "t": 0.0
  },
  {
-  "name": "Groups",
-  "t": 7.8
+  "name": "Edit",
+  "t": 2.3
  },
  {
-  "name": "Keys",
-  "t": 14.3
+  "name": "Inspect",
+  "t": 13.1
  },
  {
-  "name": "Browser",
-  "t": 21.2
+  "name": "Arrange",
+  "t": 17.5
  },
  {
-  "name": "Edit and reload",
-  "t": 34.1
+  "name": "Answer",
+  "t": 25.4
  },
  {
-  "name": "Search",
-  "t": 40.1
- },
- {
-  "name": "Questions",
-  "t": 43.5
- },
- {
-  "name": "Effects",
-  "t": 46.9
+  "name": "Looks",
+  "t": 31.8
  }
 ]
